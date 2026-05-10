@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R Pilot | India's Intelligent Research Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --violet:#6c3bff;--violet-dark:#5229e0;--violet-light:#f0ecff;--violet-mid:#d6caff;
+  --teal:#00c9a7;--teal-dark:#00a88d;--teal-light:#e0faf6;
+  --coral:#ff5f6d;--coral-light:#fff0f1;
+  --amber:#f7b731;
+  --ink:#0d0a1e;--ink2:#1a1535;--ink3:#3d3660;--ink4:#6b6492;--ink5:#a29cc2;
+  --border:#e8e4f8;--border2:#d1caf0;
+  --bg:#ffffff;--bg2:#f8f6ff;--bg3:#f0ecff;
+  --green:#10b981;--red:#ef4444;
+  --font-display:'Playfair Display',serif;
+  --font-body:'Sora',sans-serif;
+  --font-text:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink2);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* === NAV === */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 60px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--violet),var(--teal));border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(108,59,255,0.35)}
+.logo-mark svg{width:18px;height:18px;fill:white}
+.logo-r{font-family:var(--font-display);font-size:24px;font-weight:900;color:white;line-height:1}
+.logo-name{font-family:var(--font-display);font-size:22px;color:var(--ink2);font-weight:700;letter-spacing:-0.5px}
+.logo-name span{color:var(--violet)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{font-size:14px;color:var(--ink4);text-decoration:none;padding:7px 14px;border-radius:10px;font-weight:500;transition:background .15s,color .15s}
+.nav-links a:hover{background:var(--bg3);color:var(--violet)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-ghost{font-size:14px;font-weight:600;color:var(--ink2);background:white;border:1.5px solid var(--border2);padding:8px 18px;border-radius:10px;cursor:pointer;font-family:var(--font-body);transition:all .15s;text-decoration:none}
+.btn-ghost:hover{border-color:var(--violet);color:var(--violet)}
+.btn-primary{font-size:14px;font-weight:600;color:white;background:linear-gradient(135deg,var(--violet),var(--violet-dark));border:none;padding:9px 20px;border-radius:10px;cursor:pointer;font-family:var(--font-body);transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(108,59,255,0.3)}
+.btn-primary:hover{box-shadow:0 6px 20px rgba(108,59,255,0.45);transform:translateY(-1px)}
+
+/* === AI TOOLS HUB === */
+.promo-bar{background:linear-gradient(135deg,var(--ink2),var(--violet-dark));color:white;text-align:center;padding:10px 18px;font-size:13px;font-weight:700;letter-spacing:.2px}
+.promo-bar span{display:inline-flex;align-items:center;gap:8px}
+.promo-pill{background:var(--teal);color:var(--ink2);border-radius:999px;padding:2px 8px;font-size:10px;text-transform:uppercase}
+.hub-hero{padding:70px 60px 60px;background:linear-gradient(180deg,#fff 0%,var(--bg2) 100%);border-bottom:1px solid var(--border)}
+.hub-inner{max-width:1180px;margin:0 auto}
+.hub-eyebrow{font-size:12px;font-weight:800;color:var(--violet);letter-spacing:1.5px;text-transform:uppercase;text-align:center;margin-bottom:14px}
+.hub-title{font-family:var(--font-display);font-size:62px;line-height:1.05;letter-spacing:-1px;color:var(--ink2);text-align:center;font-weight:900;margin-bottom:16px}
+.hub-sub{font-family:var(--font-text);font-size:19px;line-height:1.65;color:var(--ink4);text-align:center;max-width:720px;margin:0 auto 34px}
+.hub-composer{background:white;border:1.5px solid var(--border);border-radius:18px;box-shadow:0 18px 60px rgba(108,59,255,.12);overflow:hidden;max-width:880px;margin:0 auto 28px}
+.hub-input{min-height:118px;padding:22px 24px;font-family:var(--font-text);font-size:16px;color:var(--ink3);display:flex;align-items:flex-start}
+.hub-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);background:var(--bg2);padding:14px 16px;flex-wrap:wrap}
+.hub-chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.hub-chip{border:1.5px solid var(--border2);background:white;color:var(--ink3);font-family:var(--font-body);font-size:13px;font-weight:700;border-radius:999px;padding:9px 14px;cursor:pointer;transition:all .15s}
+.hub-chip:hover{border-color:var(--violet);color:var(--violet);background:var(--violet-light)}
+.hub-create{border:none;background:linear-gradient(135deg,var(--violet),var(--teal));color:white;font-family:var(--font-body);font-size:14px;font-weight:800;border-radius:12px;padding:11px 22px;cursor:pointer;box-shadow:0 8px 22px rgba(108,59,255,.26)}
+.idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.idea-card{background:white;border:1.5px solid var(--border);border-radius:14px;padding:18px;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.idea-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(108,59,255,.1);border-color:var(--violet-mid)}
+.idea-tag{font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--violet);font-weight:800;margin-bottom:8px}
+.idea-title{font-size:16px;color:var(--ink2);font-weight:800;margin-bottom:8px}
+.idea-text{font-family:var(--font-text);font-size:13px;line-height:1.55;color:var(--ink4)}
+.sale-panel{margin:34px auto 0;max-width:980px;border-radius:18px;background:linear-gradient(135deg,var(--violet),var(--violet-dark));color:white;padding:28px 34px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;box-shadow:0 18px 50px rgba(82,41,224,.24)}
+.sale-kicker{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.68);margin-bottom:7px}
+.sale-title{font-family:var(--font-display);font-size:34px;font-weight:900;margin-bottom:7px}
+.sale-sub{font-family:var(--font-text);font-size:15px;line-height:1.6;color:rgba(255,255,255,.76)}
+.sale-button{background:white;color:var(--violet);border:none;border-radius:12px;padding:12px 20px;font-family:var(--font-body);font-weight:800;cursor:pointer;white-space:nowrap}
+.suite-section{padding:80px 60px;background:white}
+.suite-inner{max-width:1180px;margin:0 auto}
+.suite-head{text-align:center;margin-bottom:38px}
+.suite-title{font-family:var(--font-display);font-size:44px;font-weight:900;color:var(--ink2);letter-spacing:-.8px;margin-bottom:10px}
+.suite-sub{font-family:var(--font-text);font-size:16px;line-height:1.6;color:var(--ink4);max-width:680px;margin:0 auto}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category-card{border:1.5px solid var(--border);border-radius:16px;padding:22px;background:linear-gradient(180deg,#fff,var(--bg2));min-height:250px}
+.category-name{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink5);margin-bottom:14px}
+.tool-list{display:grid;gap:9px}
+.tool-link{border:1px solid var(--border);background:white;border-radius:10px;padding:11px 12px;text-align:left;cursor:pointer;font-family:var(--font-body);transition:all .15s}
+.tool-link:hover{border-color:var(--violet);box-shadow:0 6px 16px rgba(108,59,255,.08);transform:translateY(-1px)}
+.tool-link strong{display:block;font-size:13px;color:var(--ink2);margin-bottom:3px}
+.tool-link span{display:block;font-family:var(--font-text);font-size:12px;color:var(--ink5);line-height:1.35}
+.partner-strip{padding:34px 60px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.partner-inner{max-width:1080px;margin:0 auto;text-align:center}
+.partner-title{font-size:13px;color:var(--ink5);font-weight:700;margin-bottom:18px}
+.partner-logos{display:flex;justify-content:center;gap:42px;flex-wrap:wrap;color:var(--ink4);font-weight:800;font-size:13px;letter-spacing:.6px}
+.workflow-section{padding:80px 60px;background:linear-gradient(180deg,#fff,var(--bg2))}
+.workflow-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.workflow-card{background:white;border:1.5px solid var(--border);border-radius:16px;padding:28px;min-height:250px}
+.workflow-label{font-size:12px;color:var(--violet);font-weight:800;text-transform:uppercase;letter-spacing:1.1px;margin-bottom:12px}
+.workflow-title{font-family:var(--font-display);font-size:28px;color:var(--ink2);font-weight:900;margin-bottom:12px}
+.workflow-text{font-family:var(--font-text);font-size:14px;color:var(--ink4);line-height:1.7;margin-bottom:18px}
+.workflow-list{display:grid;gap:8px}
+.workflow-list button{border:1px solid var(--border);background:var(--bg2);border-radius:10px;padding:9px 11px;text-align:left;color:var(--ink3);font-family:var(--font-body);font-weight:700;cursor:pointer}
+.audience-section{padding:70px 60px;background:white}
+.audience-inner{max-width:1180px;margin:0 auto}
+.audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.audience-card{border:1.5px solid var(--border);border-radius:16px;padding:22px;background:var(--bg2)}
+.audience-name{font-size:18px;font-weight:800;color:var(--ink2);margin-bottom:8px}
+.audience-text{font-family:var(--font-text);font-size:13px;line-height:1.6;color:var(--ink4);margin-bottom:14px}
+.audience-card button{border:none;background:transparent;color:var(--violet);font-family:var(--font-body);font-weight:800;cursor:pointer;padding:0}
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.metric-box{background:linear-gradient(180deg,#fff,var(--bg2));border:1.5px solid var(--border);border-radius:14px;padding:20px;text-align:center}
+.metric-num{font-family:var(--font-display);font-size:34px;font-weight:900;color:var(--ink2)}
+.metric-label{font-family:var(--font-text);font-size:12px;color:var(--ink5);margin-top:4px}
+.standalone-tool{display:none;padding:80px 60px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.standalone-tool.open{display:block}
+.standalone-inner{max-width:1040px;margin:0 auto;background:white;border:1.5px solid var(--border);border-radius:18px;box-shadow:0 16px 48px rgba(108,59,255,.12);overflow:hidden}
+.standalone-top{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.standalone-kicker{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--violet);margin-bottom:6px}
+.standalone-title{font-family:var(--font-display);font-size:34px;font-weight:900;color:var(--ink2)}
+.standalone-desc{font-family:var(--font-text);font-size:14px;color:var(--ink4);line-height:1.65;margin-top:6px;max-width:620px}
+.standalone-close{border:1.5px solid var(--border2);background:white;color:var(--ink4);border-radius:10px;padding:9px 13px;font-family:var(--font-body);font-weight:800;cursor:pointer}
+.standalone-body{display:grid;grid-template-columns:1fr 1fr;min-height:320px}
+.standalone-pane{padding:22px 24px}
+.standalone-pane:first-child{border-right:1px solid var(--border)}
+.standalone-label{font-size:11px;color:var(--ink5);font-weight:800;text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px}
+.standalone-textarea{width:100%;min-height:230px;border:1.5px solid var(--border);border-radius:12px;padding:14px;font-family:var(--font-text);font-size:14px;line-height:1.7;color:var(--ink2);resize:vertical;outline:none}
+.standalone-result{min-height:230px;border:1.5px solid var(--border);border-radius:12px;padding:14px;font-family:var(--font-text);font-size:14px;line-height:1.7;color:var(--ink4);background:var(--bg2)}
+.standalone-actions{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg2);flex-wrap:wrap}
+.standalone-note{font-size:12px;color:var(--ink5);font-family:var(--font-text)}
+
+/* === HERO === */
+.hero{padding:100px 60px 80px;max-width:1240px;margin:0 auto;text-align:center;position:relative;overflow:visible}
+
+/* Big decorative characters in background */
+.hero-bg-figures{position:absolute;top:40px;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
+.hero-girl{position:absolute;left:-20px;bottom:-30px;opacity:0.09;animation:floatFig 6s ease-in-out infinite}
+.hero-boy{position:absolute;right:-20px;bottom:-30px;opacity:0.09;animation:floatFig 6s ease-in-out infinite 1s}
+@keyframes floatFig{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--violet-light),var(--teal-light));border:1px solid var(--violet-mid);border-radius:40px;padding:7px 18px;font-size:12px;font-weight:700;color:var(--violet);letter-spacing:.6px;text-transform:uppercase;margin-bottom:30px;font-family:var(--font-body)}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-family:var(--font-display);font-size:70px;line-height:1.02;letter-spacing:-2px;color:var(--ink2);margin-bottom:22px;font-weight:900}
+.hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--violet),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-family:var(--font-text);font-size:19px;color:var(--ink4);line-height:1.65;max-width:580px;margin:0 auto 38px;font-weight:400}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.btn-hero{font-size:16px;font-weight:700;color:white;background:linear-gradient(135deg,var(--violet),var(--teal));border:none;padding:15px 32px;border-radius:14px;cursor:pointer;font-family:var(--font-body);transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 28px rgba(108,59,255,.35);letter-spacing:.2px}
+.btn-hero:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(108,59,255,.45)}
+.btn-hero-outline{font-size:15px;font-weight:600;color:var(--violet);background:var(--violet-light);border:1.5px solid var(--violet-mid);padding:14px 26px;border-radius:14px;cursor:pointer;font-family:var(--font-body);transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-hero-outline:hover{background:var(--violet-mid);color:white}
+.hero-proof{font-family:var(--font-text);font-size:13px;color:var(--ink5);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.hero-proof strong{color:var(--ink3)}
+
+/* AVATARS */
+.avatar-stack{display:flex;align-items:center}
+.avatar{width:30px;height:30px;border-radius:50%;border:2.5px solid white;margin-left:-9px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white}
+.avatar:first-child{margin-left:0}
+.avatar:nth-child(1){background:var(--violet)}
+.avatar:nth-child(2){background:var(--teal-dark)}
+.avatar:nth-child(3){background:var(--coral)}
+
+/* HERO MOCKUP */
+.hero-mockup{max-width:920px;margin:60px auto 0;background:white;border-radius:20px;box-shadow:0 20px 80px rgba(108,59,255,.14),0 0 0 1px rgba(108,59,255,.08);overflow:hidden;text-align:left;position:relative;z-index:1}
+.mockup-bar{background:linear-gradient(135deg,var(--bg2),var(--violet-light));border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
+.mockup-title{flex:1;text-align:center;font-size:12px;color:var(--ink5);font-weight:500;font-family:var(--font-body)}
+.mockup-body{display:grid;grid-template-columns:260px 1fr 260px;min-height:360px}
+.mockup-sidebar{background:white;border-right:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:12px}
+.mockup-sidebar-title{font-size:12px;font-weight:700;color:var(--ink2)}
+.sidebar-search{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink5)}
+.sidebar-tabs{display:flex;gap:12px;font-size:11px}
+.sidebar-tab-active{font-weight:700;color:var(--violet);border-bottom:1.5px solid var(--violet);padding-bottom:2px}
+.sidebar-tab{color:var(--ink5)}
+.sidebar-paper{padding:10px 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+.paper-meta{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--ink5)}
+.paper-badge{background:var(--bg3);border-radius:9px;padding:1px 6px;font-size:8px;font-weight:600}
+.paper-title{font-size:9.5px;font-weight:600;color:var(--ink2);line-height:1.4}
+.paper-authors{font-size:9px;color:var(--ink5)}
+.paper-journal{font-size:9px;color:var(--teal-dark);font-weight:500}
+.paper-actions{display:flex;gap:10px;font-size:9px;color:var(--violet);font-weight:500;margin-top:4px}
+.mockup-main{padding:24px 36px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.mockup-main h2{font-size:20px;font-weight:700;color:var(--ink2);font-family:var(--font-display)}
+.mockup-text{font-size:12.5px;line-height:1.85;color:var(--ink2);font-family:var(--font-text)}
+.highlight-text{background:rgba(108,59,255,.12);border-bottom:1.5px solid rgba(108,59,255,.4);padding:0 2px 1px;border-radius:2px}
+.cite-link{color:var(--violet);cursor:pointer}
+.mockup-toolbar{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:11px;color:var(--ink4)}
+.toolbar-sep{width:1px;height:14px;background:var(--border)}
+.mockup-right{background:white;border-left:1px solid var(--border);display:flex;flex-direction:column}
+.chat-header{padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);background:var(--violet-light)}
+.chat-title{font-size:12px;font-weight:700;flex:1;color:var(--violet);font-family:var(--font-body)}
+.chat-msgs{flex:1;padding:10px 14px;display:flex;flex-direction:column;gap:8px;min-height:100px}
+.chat-bubble-ai{background:var(--bg2);border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:11px;line-height:1.65;color:var(--ink2);max-width:95%;font-family:var(--font-text)}
+.chat-bubble-user{background:linear-gradient(135deg,var(--violet),var(--violet-dark));border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:11px;line-height:1.65;color:white;max-width:85%;align-self:flex-end}
+.chat-input-area{padding:10px 14px;border-top:1px solid var(--border)}
+.chat-input-box{border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:11px;color:var(--ink5);display:flex;justify-content:space-between;align-items:flex-end}
+.chat-pills{display:flex;gap:4px;padding:4px 14px 6px;flex-wrap:wrap}
+.pill{background:var(--violet-light);border:1px solid var(--violet-mid);border-radius:10px;padding:2px 8px;font-size:10px;color:var(--violet);font-weight:500}
+
+/* TRUST BAR */
+.trust-bar{background:linear-gradient(135deg,var(--bg2),var(--violet-light));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 60px}
+.trust-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:60px}
+.trust-label{font-size:13px;color:var(--ink5);white-space:nowrap;font-weight:500}
+.trust-logos{display:flex;align-items:center;gap:40px;flex:1;overflow:hidden}
+.trust-logo{font-size:13px;font-weight:700;color:var(--ink4);letter-spacing:.5px;white-space:nowrap;font-family:var(--font-body)}
+
+/* === QUILLBOT PARAPHRASER SECTION === */
+.quill-section{padding:100px 60px;background:linear-gradient(160deg,var(--bg2) 0%,var(--violet-light) 100%);position:relative;overflow:hidden}
+.quill-section::before{content:'';position:absolute;top:-120px;right:-120px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,201,167,.15),transparent 70%);pointer-events:none}
+.quill-inner{max-width:1100px;margin:0 auto}
+.quill-header{text-align:center;margin-bottom:50px}
+.quill-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--teal-light),var(--violet-light));border:1px solid var(--teal);border-radius:40px;padding:6px 16px;font-size:11px;font-weight:700;color:var(--teal-dark);letter-spacing:.6px;text-transform:uppercase;margin-bottom:16px}
+.quill-title{font-family:var(--font-display);font-size:44px;color:var(--ink2);font-weight:900;letter-spacing:-1px;margin-bottom:12px}
+.quill-sub{font-family:var(--font-text);font-size:17px;color:var(--ink4);max-width:560px;margin:0 auto;line-height:1.65}
+.quill-tool{background:white;border-radius:22px;box-shadow:0 10px 50px rgba(108,59,255,.12),0 0 0 1px rgba(108,59,255,.08);overflow:hidden}
+.quill-modes{display:flex;border-bottom:1px solid var(--border);padding:0 20px;overflow-x:auto;gap:0}
+.qm-btn{font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--ink5);background:none;border:none;border-bottom:2.5px solid transparent;padding:14px 18px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.qm-btn:hover{color:var(--violet)}
+.qm-btn.active{color:var(--violet);border-bottom-color:var(--violet)}
+.quill-panels{display:grid;grid-template-columns:1fr 1fr;min-height:280px}
+.quill-panel{padding:22px 24px;position:relative}
+.quill-panel:first-child{border-right:1px solid var(--border)}
+.qp-label{font-size:11px;font-weight:700;color:var(--ink5);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.qp-textarea{width:100%;min-height:180px;border:none;outline:none;font-family:var(--font-text);font-size:14px;color:var(--ink2);line-height:1.75;resize:none;background:transparent}
+.qp-actions{padding:12px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2)}
+.qp-count{font-size:12px;color:var(--ink5)}
+.qp-btns{display:flex;gap:10px}
+.btn-paraphrase{font-family:var(--font-body);font-size:14px;font-weight:700;color:white;background:linear-gradient(135deg,var(--violet),var(--teal));border:none;padding:10px 24px;border-radius:10px;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(108,59,255,.3)}
+.btn-paraphrase:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(108,59,255,.4)}
+.btn-paraphrase:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-copy{font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--violet);background:var(--violet-light);border:1px solid var(--violet-mid);padding:9px 18px;border-radius:10px;cursor:pointer;transition:all .2s}
+.btn-copy:hover{background:var(--violet-mid)}
+.quill-output-text{font-family:var(--font-text);font-size:14px;line-height:1.75;color:var(--ink2)}
+.quill-output-text .changed{color:var(--violet);font-weight:600;background:var(--violet-light);border-radius:3px;padding:0 3px}
+.quill-loading{display:flex;align-items:center;gap:8px;color:var(--ink5);font-size:13px}
+.quill-dot{width:8px;height:8px;border-radius:50%;background:var(--violet);animation:tdot2 1.2s infinite}
+.quill-dot:nth-child(2){animation-delay:.2s;background:var(--teal)}
+.quill-dot:nth-child(3){animation-delay:.4s;background:var(--coral)}
+@keyframes tdot2{0%,80%,100%{transform:scale(.6);opacity:.3}40%{transform:scale(1);opacity:1}}
+.qp-bonus-tools{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--border)}
+.qbt{font-size:12px;font-weight:600;color:var(--ink4);background:white;border:1px solid var(--border2);border-radius:20px;padding:5px 14px;cursor:pointer;transition:all .15s;font-family:var(--font-body)}
+.qbt:hover{border-color:var(--violet);color:var(--violet);background:var(--violet-light)}
+.qbt.active-tool{background:var(--violet);color:white;border-color:var(--violet)}
+
+/* SECTIONS */
+.section{padding:100px 60px;max-width:1200px;margin:0 auto}
+.section-wrap{padding:100px 0}
+.section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--violet);margin-bottom:12px;font-family:var(--font-body)}
+.section-title{font-family:var(--font-display);font-size:44px;line-height:1.1;color:var(--ink2);font-weight:900;letter-spacing:-1px;margin-bottom:16px}
+.section-sub{font-family:var(--font-text);font-size:17px;color:var(--ink4);line-height:1.65;max-width:520px}
+
+/* HOW IT WORKS */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.step-card{background:white;border:1.5px solid var(--border);border-radius:18px;padding:36px;transition:border-color .2s,box-shadow .2s,transform .2s;position:relative;overflow:hidden}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(135deg,var(--violet),var(--teal));opacity:0;transition:opacity .2s}
+.step-card:hover{border-color:var(--violet-mid);box-shadow:0 8px 32px rgba(108,59,255,.12);transform:translateY(-4px)}
+.step-card:hover::before{opacity:1}
+.step-num{font-family:var(--font-display);font-size:52px;color:var(--violet-mid);line-height:1;margin-bottom:20px;font-weight:700;font-style:italic}
+.step-title{font-size:18px;font-weight:700;color:var(--ink2);margin-bottom:10px;font-family:var(--font-body)}
+.step-desc{font-size:14px;color:var(--ink4);line-height:1.75;font-family:var(--font-text)}
+.step-desc strong{color:var(--ink2)}
+
+/* FEATURES */
+.features-section{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.features-inner{padding:100px 60px;max-width:1200px;margin:0 auto}
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-bottom:100px}
+.feature-row:last-child{margin-bottom:0}
+.feature-row.reverse{direction:rtl}
+.feature-row.reverse>*{direction:ltr}
+.feature-content{display:flex;flex-direction:column;gap:20px}
+.feature-visual{background:white;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 6px 30px rgba(108,59,255,.1)}
+.checks{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.check-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink3);font-weight:500;font-family:var(--font-text)}
+.check-icon{width:20px;height:20px;background:linear-gradient(135deg,var(--teal),var(--violet));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.check-icon svg{width:10px;height:10px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* COMPARISON */
+.comparison-section{padding:100px 60px;max-width:1200px;margin:0 auto;text-align:center}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:52px;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(108,59,255,.12),4px 8px 30px rgba(108,59,255,.1)}
+.compare-col{background:white;padding:0}
+.compare-col.active{background:linear-gradient(160deg,var(--violet),var(--violet-dark))}
+.compare-header{padding:24px 28px;border-bottom:1px solid rgba(108,59,255,.1)}
+.compare-col.active .compare-header{border-color:rgba(255,255,255,.1)}
+.compare-logo{font-family:var(--font-display);font-size:20px;color:var(--ink2);font-weight:700}
+.compare-col.active .compare-logo{color:white}
+.compare-items{padding:8px 0}
+.compare-item{display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:1px solid rgba(108,59,255,.06)}
+.compare-col.active .compare-item{border-color:rgba(255,255,255,.1)}
+.compare-item:last-child{border-bottom:none}
+.ci-icon{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.ci-check{background:rgba(255,255,255,.2)}
+.ci-check svg{width:11px;height:11px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ci-x{background:rgba(108,59,255,.08)}
+.ci-x svg{width:11px;height:11px;stroke:var(--ink5);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ci-text{font-size:14px;color:var(--ink3);font-family:var(--font-text)}
+.compare-col.active .ci-text{color:rgba(255,255,255,.85)}
+
+/* REVIEWS */
+.reviews-section{background:linear-gradient(135deg,var(--violet-light),var(--teal-light))}
+.reviews-inner{padding:100px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.reviews-card{background:white;border:1.5px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(108,59,255,.1)}
+.rc-title{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:14px;font-family:var(--font-body)}
+.rc-badge{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;font-weight:700;color:var(--ink2);font-family:var(--font-body)}
+.rc-badge span{color:var(--ink5);font-weight:400}
+.rc-row{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.rc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.rc-row-text{font-size:11.5px;color:var(--ink2);flex:1;font-family:var(--font-text)}
+.rc-count{font-size:11px;color:var(--ink2)}
+
+/* PRICING */
+.pricing-section{padding:100px 60px;max-width:1200px;margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.price-card{background:white;border:1.5px solid var(--border);border-radius:20px;padding:36px;position:relative;transition:box-shadow .2s,transform .2s}
+.price-card:hover{box-shadow:0 12px 40px rgba(108,59,255,.12);transform:translateY(-4px)}
+.price-card.featured{background:linear-gradient(160deg,var(--violet),var(--violet-dark));border-color:var(--violet);transform:scale(1.03)}
+.price-card.featured:hover{transform:scale(1.03) translateY(-4px)}
+.featured-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:white;font-size:11px;font-weight:700;padding:5px 16px;border-radius:20px;white-space:nowrap;letter-spacing:.5px;font-family:var(--font-body)}
+.price-tier{font-size:12px;font-weight:700;color:var(--ink5);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-family:var(--font-body)}
+.price-card.featured .price-tier{color:rgba(255,255,255,.6)}
+.price-amount{font-family:var(--font-display);font-size:54px;color:var(--ink2);line-height:1;font-weight:900}
+.price-card.featured .price-amount{color:white}
+.price-period{font-size:13px;color:var(--ink5);margin-bottom:16px}
+.price-card.featured .price-period{color:rgba(255,255,255,.5)}
+.price-desc{font-size:13px;color:var(--ink4);margin-bottom:24px;line-height:1.6;font-family:var(--font-text)}
+.price-card.featured .price-desc{color:rgba(255,255,255,.6)}
+.price-feats{margin-bottom:28px;display:flex;flex-direction:column;gap:0}
+.price-feat{font-size:13px;padding:9px 0;border-bottom:1px solid var(--border);color:var(--ink2);display:flex;align-items:center;gap:8px;font-family:var(--font-text)}
+.price-card.featured .price-feat{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.12)}
+.pf-check{width:14px;height:14px;flex-shrink:0;color:var(--teal-dark)}
+.price-card.featured .pf-check{color:#a7f3d0}
+.btn-plan{width:100%;padding:14px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid var(--border2);background:transparent;color:var(--ink2);font-family:var(--font-body);transition:all .2s}
+.btn-plan:hover{border-color:var(--violet);background:var(--violet);color:white}
+.price-card.featured .btn-plan{background:white;border-color:white;color:var(--violet)}
+.price-card.featured .btn-plan:hover{background:var(--teal);border-color:var(--teal);color:white}
+
+/* TESTIMONIALS */
+.testi-section{background:var(--bg2)}
+.testi-inner{padding:100px 60px;max-width:1200px;margin:0 auto}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.testi-card{background:white;border:1.5px solid var(--border);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:transform .2s,box-shadow .2s}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(108,59,255,.1)}
+.stars{color:var(--amber);font-size:14px;letter-spacing:2px}
+.testi-text{font-size:14px;color:var(--ink2);line-height:1.85;font-style:italic;flex:1;font-family:var(--font-text)}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;flex-shrink:0}
+.testi-name{font-size:14px;font-weight:700;color:var(--ink2);font-family:var(--font-body)}
+.testi-role{font-size:12px;color:var(--ink5);font-family:var(--font-text)}
+
+/* CHANGELOG */
+.changelog-section{padding:100px 60px;max-width:1200px;margin:0 auto}
+.changelog-list{margin-top:36px;display:flex;flex-direction:column;gap:0}
+.changelog-item{display:flex;align-items:flex-start;gap:24px;padding:20px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:all .15s}
+.changelog-item:hover .cl-title{color:var(--violet)}
+.cl-date{font-size:12px;color:var(--ink5);font-family:var(--font-body);white-space:nowrap;padding-top:2px;min-width:80px}
+.cl-title{font-size:16px;font-weight:700;color:var(--ink2);margin-bottom:6px;transition:color .15s;font-family:var(--font-body)}
+.cl-desc{font-size:14px;color:var(--ink4);line-height:1.6;font-family:var(--font-text)}
+
+/* FAQ */
+.faq-section{background:var(--bg2)}
+.faq-inner{padding:100px 60px;max-width:1200px;margin:0 auto}
+.faq-list{margin-top:52px;display:flex;flex-direction:column;gap:0}
+.faq-item{border:1.5px solid var(--border);border-radius:16px;margin-bottom:12px;background:white;overflow:hidden;box-shadow:0 2px 12px rgba(108,59,255,.05)}
+.faq-q{width:100%;padding:22px 26px;background:none;border:none;text-align:left;font-family:var(--font-body);font-size:16px;font-weight:600;color:var(--ink2);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q:hover{color:var(--violet)}
+.faq-icon{width:22px;height:22px;flex-shrink:0;transition:transform .2s;color:var(--violet);font-size:20px;line-height:1}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+.faq-a p{padding:0 26px 22px;font-size:15px;color:var(--ink4);line-height:1.75;font-family:var(--font-text)}
+.faq-item.open .faq-a{max-height:200px}
+
+/* CTA */
+.cta-section{padding:120px 60px;text-align:center;background:linear-gradient(160deg,var(--violet-light),var(--teal-light));position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236c3bff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.cta-title{font-family:var(--font-display);font-size:56px;color:var(--ink2);font-weight:900;letter-spacing:-1.5px;margin-bottom:16px;line-height:1.05;position:relative}
+.cta-sub{font-family:var(--font-text);font-size:18px;color:var(--ink4);margin-bottom:40px;position:relative}
+.cta-checks{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:40px;flex-wrap:wrap;position:relative}
+.cta-check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink3);font-weight:600;font-family:var(--font-body)}
+.cta-check svg{width:16px;height:16px;stroke:var(--teal-dark);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cta-stats{display:flex;align-items:center;justify-content:center;gap:60px;margin-top:60px;padding-top:60px;border-top:1px solid var(--border2);position:relative}
+.cta-stat-num{font-family:var(--font-display);font-size:34px;color:var(--ink2);font-weight:900}
+.cta-stat-label{font-size:13px;color:var(--ink5);margin-top:4px;font-family:var(--font-text)}
+
+/* FOOTER */
+footer{background:var(--ink2);padding:80px 60px 40px}
+.footer-top{display:grid;grid-template-columns:220px 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:60px}
+.footer-logo-name{font-family:var(--font-display);font-size:24px;color:white;font-weight:900;display:block;margin-bottom:12px}
+.footer-tagline{font-family:var(--font-text);font-size:14px;color:rgba(255,255,255,.45);line-height:1.65;margin-bottom:24px}
+.footer-col-title{font-family:var(--font-body);font-size:13px;font-weight:700;color:white;margin-bottom:16px;letter-spacing:.5px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-link{font-family:var(--font-text);font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .15s}
+.footer-link:hover{color:rgba(255,255,255,.85)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08);padding-top:32px}
+.footer-copy{font-family:var(--font-text);font-size:13px;color:rgba(255,255,255,.3)}
+.footer-social{display:flex;gap:16px}
+.social-link{font-family:var(--font-body);font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;transition:color .15s}
+.social-link:hover{color:rgba(255,255,255,.8)}
+
+/* CHAT MODAL */
+.chat-overlay{position:fixed;inset:0;background:rgba(13,10,30,.55);z-index:999;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.chat-overlay.open{display:flex;animation:fadeUp .25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.chat-modal{background:white;width:100%;max-width:700px;border-radius:22px 22px 0 0;box-shadow:0 -12px 60px rgba(108,59,255,.2);display:flex;flex-direction:column;max-height:85vh}
+.cmo-header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--bg2),var(--violet-light))}
+.cmo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--violet),var(--teal));border-radius:12px;display:flex;align-items:center;justify-content:center}
+.cmo-icon svg{width:18px;height:18px;fill:white}
+.cmo-title{font-size:16px;font-weight:700;color:var(--ink2);font-family:var(--font-display)}
+.cmo-sub{font-size:12px;color:var(--ink5);font-family:var(--font-text)}
+.cmo-close{margin-left:auto;width:32px;height:32px;border:1.5px solid var(--border2);background:white;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink5);transition:all .15s}
+.cmo-close:hover{background:var(--violet);color:white;border-color:var(--violet)}
+.cmo-msgs{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.cmo-msg-ai{background:var(--bg2);border-radius:14px 14px 14px 4px;padding:13px 16px;font-size:14px;line-height:1.7;color:var(--ink2);max-width:88%;font-family:var(--font-text)}
+.cmo-msg-user{background:linear-gradient(135deg,var(--violet),var(--violet-dark));border-radius:14px 14px 4px 14px;padding:13px 16px;font-size:14px;line-height:1.7;color:white;max-width:80%;align-self:flex-end;font-family:var(--font-text)}
+.typing-dots{display:flex;gap:5px;padding:14px 18px;background:var(--bg2);border-radius:14px;width:fit-content}
+.typing-dots span{width:7px;height:7px;background:var(--violet);border-radius:50%;animation:tdot 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s;background:var(--teal)}
+.typing-dots span:nth-child(3){animation-delay:.4s;background:var(--coral)}
+@keyframes tdot{0%,80%,100%{transform:scale(.7);opacity:.4}40%{transform:scale(1);opacity:1}}
+.cmo-suggestions{padding:0 24px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.cmo-sug{background:white;border:1.5px solid var(--border2);border-radius:20px;padding:7px 14px;font-size:12px;color:var(--ink3);cursor:pointer;font-family:var(--font-body);transition:all .15s;font-weight:500}
+.cmo-sug:hover{border-color:var(--violet);color:var(--violet);background:var(--violet-light)}
+.cmo-input-area{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;background:var(--bg2)}
+.cmo-input{flex:1;border:1.5px solid var(--border2);border-radius:10px;padding:11px 16px;font-size:14px;font-family:var(--font-text);outline:none;background:white;transition:border-color .15s}
+.cmo-input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(108,59,255,.1)}
+.cmo-send{background:linear-gradient(135deg,var(--violet),var(--teal));color:white;border:none;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font-body);transition:opacity .15s;white-space:nowrap}
+.cmo-send:hover{opacity:.85}
+.cmo-send:disabled{opacity:.4;cursor:not-allowed}
+
+/* FEATURE VISUAL MOCKS */
+.fv-citations{padding:22px;font-size:11px;min-height:260px}
+.fv-doc-title{font-size:14px;font-weight:700;color:var(--ink2);margin-bottom:16px;font-family:var(--font-display)}
+.fv-para{font-size:12px;line-height:1.85;color:var(--ink2);font-family:var(--font-text)}
+.fv-search{padding:20px;min-height:260px}
+.fv-search-bar{display:flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px;background:white;transition:border-color .2s}
+.fv-search-bar:focus-within{border-color:var(--violet)}
+.fv-search-bar input{border:none;outline:none;flex:1;font-size:13px;font-family:var(--font-text);color:var(--ink3)}
+.fv-search-btn{background:linear-gradient(135deg,var(--violet),var(--teal));color:white;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font-body)}
+.fv-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.fv-tag{background:var(--violet-light);border:1px solid var(--violet-mid);border-radius:10px;padding:3px 9px;font-size:10px;color:var(--violet);font-weight:600;display:flex;align-items:center;gap:4px}
+.fv-results{display:flex;flex-direction:column;gap:10px}
+.fv-result{background:white;border:1px solid var(--border);border-radius:10px;padding:12px 14px;transition:border-color .15s}
+.fv-result:hover{border-color:var(--violet)}
+.fv-result-title{font-size:11.5px;font-weight:600;color:var(--ink2);margin-bottom:4px;font-family:var(--font-body)}
+.fv-result-meta{font-size:10px;color:var(--ink5);font-family:var(--font-text)}
+.fv-result-journal{color:var(--teal-dark);font-weight:600}
+
+/* COLLAB VISUAL */
+.fv-collab{padding:24px;font-size:11px;min-height:260px;position:relative}
+.collab-title{font-size:18px;font-weight:700;color:var(--ink2);margin-bottom:16px;font-family:var(--font-display)}
+.collab-para{font-size:12px;line-height:1.8;color:var(--ink2);margin-bottom:10px;font-family:var(--font-text)}
+.collab-comments{border-left:2px solid var(--violet-mid);padding-left:16px;margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.cc-item{display:flex;gap:8px}
+.cc-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:white;flex-shrink:0;margin-top:1px}
+.cc-name{font-size:10px;font-weight:700;color:var(--ink2);font-family:var(--font-body)}
+.cc-text{font-size:10.5px;color:var(--ink4);line-height:1.5;margin-top:2px;font-family:var(--font-text)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .hero{padding:80px 20px 60px}
+  .hero h1{font-size:42px;letter-spacing:-1px}
+  .hub-hero,.suite-section,.workflow-section,.standalone-tool{padding:54px 20px}
+  .hub-title{font-size:40px}
+  .hub-actions{align-items:stretch}
+  .hub-create{width:100%}
+  .idea-grid,.category-grid,.workflow-grid,.standalone-body,.sale-panel,.audience-grid,.metrics-row{grid-template-columns:1fr}
+  .standalone-pane:first-child{border-right:none;border-bottom:1px solid var(--border)}
+  .sale-button{width:100%}
+  .partner-strip{padding:28px 20px}
+  .section,.pricing-section,.changelog-section,.comparison-section,.cta-section,.quill-section{padding:60px 20px}
+  .features-inner,.reviews-inner,.testi-inner,.faq-inner,.footer-top{padding:60px 20px}
+  .steps-grid,.pricing-grid,.testi-grid{grid-template-columns:1fr}
+  .compare-grid,.feature-row,.reviews-inner{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .hero-mockup{display:none}
+  .price-card.featured{transform:none}
+  .trust-bar{padding:16px 20px}
+  .trust-inner{flex-direction:column;gap:12px;align-items:flex-start}
+  .cta-stats{flex-direction:column;gap:32px}
+  footer{padding:60px 20px 32px}
+  .hero-girl,.hero-boy{display:none}
+  .quill-panels{grid-template-columns:1fr}
+  .quill-panel:first-child{border-right:none;border-bottom:1px solid var(--border)}
+  .quill-title{font-size:32px}
+  .section-title{font-size:34px}
+  .cta-title{font-size:38px}
+}
+</style>
+</head>
+<body>
+
+<div class="promo-bar"><span><strong>40% off.</strong> Now through May 10th. <span class="promo-pill">New</span></span></div>
+
+<!-- CHAT MODAL -->
+<div class="chat-overlay" id="chatOverlay" onclick="closeChatOverlay(event)">
+  <div class="chat-modal">
+    <div class="cmo-header">
+      <div class="cmo-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <div class="cmo-title">R Pilot</div>
+        <div class="cmo-sub">Your research assistant · Always online</div>
+      </div>
+      <button class="cmo-close" onclick="closeChat()">✕</button>
+    </div>
+    <div class="cmo-msgs" id="chatMsgs"></div>
+    <div class="cmo-suggestions" id="chatSugs">
+      <button class="cmo-sug" onclick="sendSug('How does R Pilot help with literature reviews?')">📚 Literature Reviews</button>
+      <button class="cmo-sug" onclick="sendSug('What citation styles are supported?')">🔗 Citation Styles</button>
+      <button class="cmo-sug" onclick="sendSug('Tell me about the ₹259 Student plan')">💰 ₹259 Plan</button>
+      <button class="cmo-sug" onclick="sendSug('How is R Pilot different from ChatGPT?')">⚡ vs ChatGPT</button>
+    </div>
+    <div class="cmo-input-area">
+      <input class="cmo-input" id="chatInput" placeholder="Ask anything about R Pilot…" onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button class="cmo-send" id="sendBtn" onclick="sendChat()">Send ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <span class="logo-r">R</span>
+    </div>
+    <span class="logo-name">R <span>Pilot</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="openStandaloneTool('create');return false">Projects</a>
+    <a href="#" onclick="openStandaloneTool('paraphraser');return false">Paraphraser</a>
+    <a href="#" onclick="openStandaloneTool('grammar');return false">Grammar Checker</a>
+    <a href="#" onclick="openStandaloneTool('detector');return false">AI Detector</a>
+    <a href="#" onclick="openStandaloneTool('plagiarism');return false">Plagiarism Checker</a>
+    <a href="#" onclick="openStandaloneTool('humanizer');return false">AI Humanizer</a>
+    <a href="#" onclick="openStandaloneTool('chat');return false">AI Chat</a>
+    <a href="#" onclick="openStandaloneTool('more');return false">More</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="btn-ghost" onclick="return openChat('Help me log in to R Pilot')">Log In</a>
+    <a href="#" class="btn-primary" onclick="return openChat('I want to start writing for free on R Pilot. How do I begin?')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Start writing free
+    </a>
+  </div>
+</nav>
+
+<section class="standalone-tool" id="toolWorkspace">
+  <div class="standalone-inner">
+    <div class="standalone-top">
+      <div>
+        <div class="standalone-kicker">R Pilot Tool</div>
+        <div class="standalone-title" id="standaloneTitle">Paraphraser</div>
+        <p class="standalone-desc" id="standaloneDesc">Open any tool from the homepage and work in its own space.</p>
+      </div>
+      <button class="standalone-close" onclick="closeStandaloneTool()">Close</button>
+    </div>
+    <div class="standalone-body">
+      <div class="standalone-pane">
+        <div class="standalone-label" id="standaloneInputLabel">Input</div>
+        <textarea class="standalone-textarea" id="standaloneInput" placeholder="Paste or write here..."></textarea>
+      </div>
+      <div class="standalone-pane">
+        <div class="standalone-label" id="standaloneOutputLabel">Output</div>
+        <div class="standalone-result" id="standaloneOutput">Your result will appear here.</div>
+      </div>
+    </div>
+    <div class="standalone-actions">
+      <div class="standalone-note" id="standaloneNote">This workspace opens separately from the homepage sections.</div>
+      <button class="btn-primary" onclick="runStandaloneTool()">Run tool</button>
+    </div>
+  </div>
+</section>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- Big girl & boy background icons -->
+  <div class="hero-bg-figures">
+    <!-- GIRL FIGURE (left) -->
+    <svg class="hero-girl" width="340" height="520" viewBox="0 0 340 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Head -->
+      <circle cx="170" cy="80" r="62" fill="#6c3bff"/>
+      <!-- Hair long -->
+      <ellipse cx="170" cy="60" rx="68" ry="30" fill="#3d1fa3"/>
+      <path d="M102 75 Q90 160 100 240" stroke="#3d1fa3" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <path d="M238 75 Q250 160 240 240" stroke="#3d1fa3" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <!-- Face details -->
+      <circle cx="152" cy="78" r="7" fill="#fff" opacity=".8"/>
+      <circle cx="188" cy="78" r="7" fill="#fff" opacity=".8"/>
+      <circle cx="154" cy="80" r="4" fill="#1a1535"/>
+      <circle cx="190" cy="80" r="4" fill="#1a1535"/>
+      <path d="M158 100 Q170 112 182 100" stroke="#ff5f6d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <!-- Body / dress -->
+      <path d="M110 148 Q100 280 96 400 L244 400 Q240 280 230 148 Q200 170 170 168 Q140 170 110 148Z" fill="#6c3bff" opacity=".9"/>
+      <!-- Collar / neckline -->
+      <path d="M143 148 Q170 180 197 148" fill="#a07cff" stroke="#6c3bff" stroke-width="1"/>
+      <!-- Belt / waist -->
+      <rect x="104" y="275" width="132" height="18" rx="9" fill="#3d1fa3" opacity=".6"/>
+      <!-- Skirt flare -->
+      <path d="M96 400 Q60 460 50 500 L290 500 Q280 460 244 400Z" fill="#6c3bff" opacity=".7"/>
+      <!-- Legs -->
+      <rect x="130" y="495" width="30" height="18" rx="8" fill="#3d1fa3" opacity=".5"/>
+      <rect x="180" y="495" width="30" height="18" rx="8" fill="#3d1fa3" opacity=".5"/>
+      <!-- Arms -->
+      <path d="M110 165 Q60 210 55 270" stroke="#a07cff" stroke-width="26" stroke-linecap="round" fill="none"/>
+      <path d="M230 165 Q280 210 285 270" stroke="#a07cff" stroke-width="26" stroke-linecap="round" fill="none"/>
+      <!-- Hands holding book -->
+      <rect x="30" y="265" width="55" height="42" rx="8" fill="#fff" opacity=".7"/>
+      <rect x="255" y="265" width="55" height="42" rx="8" fill="#fff" opacity=".7"/>
+      <!-- Book lines -->
+      <line x1="38" y1="278" x2="76" y2="278" stroke="#6c3bff" stroke-width="2.5" opacity=".6"/>
+      <line x1="38" y1="288" x2="72" y2="288" stroke="#6c3bff" stroke-width="2.5" opacity=".6"/>
+      <line x1="38" y1="298" x2="68" y2="298" stroke="#6c3bff" stroke-width="2.5" opacity=".6"/>
+      <!-- Earrings -->
+      <circle cx="108" cy="96" r="7" fill="#00c9a7"/>
+      <circle cx="232" cy="96" r="7" fill="#00c9a7"/>
+      <!-- Star accent -->
+      <path d="M170 22 L174 34 L186 34 L176 42 L180 54 L170 46 L160 54 L164 42 L154 34 L166 34Z" fill="#00c9a7" opacity=".8"/>
+    </svg>
+
+    <!-- BOY FIGURE (right) -->
+    <svg class="hero-boy" width="320" height="510" viewBox="0 0 320 510" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Head -->
+      <circle cx="160" cy="78" r="58" fill="#00c9a7"/>
+      <!-- Hair short -->
+      <path d="M102 62 Q104 20 160 18 Q216 20 218 62 Q200 40 160 38 Q120 40 102 62Z" fill="#00695c"/>
+      <!-- Face details -->
+      <circle cx="143" cy="75" r="7" fill="#fff" opacity=".85"/>
+      <circle cx="177" cy="75" r="7" fill="#fff" opacity=".85"/>
+      <circle cx="145" cy="77" r="4" fill="#0d2a26"/>
+      <circle cx="179" cy="77" r="4" fill="#0d2a26"/>
+      <path d="M148 97 Q160 108 172 97" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".8"/>
+      <!-- Neck -->
+      <rect x="143" y="134" width="34" height="22" rx="10" fill="#00b899"/>
+      <!-- Body / shirt & jacket -->
+      <path d="M100 155 Q95 270 92 390 L228 390 Q225 270 220 155 Q190 172 160 170 Q130 172 100 155Z" fill="#00c9a7" opacity=".85"/>
+      <!-- Jacket lapels -->
+      <path d="M130 158 L155 200 L160 195 L165 200 L190 158" fill="#008c7a" opacity=".7"/>
+      <!-- Tie -->
+      <path d="M160 195 L152 250 L160 264 L168 250Z" fill="#6c3bff"/>
+      <!-- Shirt detail lines -->
+      <line x1="155" y1="165" x2="155" y2="385" stroke="#00a88d" stroke-width="2" opacity=".4"/>
+      <line x1="165" y1="165" x2="165" y2="385" stroke="#00a88d" stroke-width="2" opacity=".4"/>
+      <!-- Pants -->
+      <path d="M92 390 L92 480 L148 480 L160 420 L172 480 L228 480 L228 390Z" fill="#1a1535" opacity=".75"/>
+      <!-- Shoes -->
+      <ellipse cx="120" cy="490" rx="32" ry="14" fill="#0d0a1e" opacity=".7"/>
+      <ellipse cx="200" cy="490" rx="32" ry="14" fill="#0d0a1e" opacity=".7"/>
+      <!-- Arms -->
+      <path d="M100 165 Q52 205 46 268" stroke="#00b899" stroke-width="26" stroke-linecap="round" fill="none"/>
+      <path d="M220 165 Q268 205 274 268" stroke="#00b899" stroke-width="26" stroke-linecap="round" fill="none"/>
+      <!-- Hands holding laptop -->
+      <rect x="20" y="265" width="62" height="44" rx="9" fill="#f0ecff" opacity=".8"/>
+      <rect x="238" y="265" width="62" height="44" rx="9" fill="#f0ecff" opacity=".8"/>
+      <!-- Laptop screen dots -->
+      <rect x="28" y="273" width="46" height="28" rx="4" fill="#6c3bff" opacity=".3"/>
+      <rect x="246" y="273" width="46" height="28" rx="4" fill="#6c3bff" opacity=".3"/>
+      <!-- Glasses -->
+      <circle cx="143" cy="76" r="18" stroke="#00695c" stroke-width="4" fill="none" opacity=".6"/>
+      <circle cx="177" cy="76" r="18" stroke="#00695c" stroke-width="4" fill="none" opacity=".6"/>
+      <line x1="161" y1="76" x2="159" y2="76" stroke="#00695c" stroke-width="4"/>
+      <!-- Star badge -->
+      <circle cx="220" cy="170" r="16" fill="#6c3bff" opacity=".85"/>
+      <path d="M220 162 L222 168 L228 168 L223 172 L225 178 L220 174 L215 178 L217 172 L212 168 L218 168Z" fill="#fff"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🇮🇳 India's #1 AI Research Assistant</div>
+    <h1>Write Research Papers<br><em>10x Faster</em> with AI</h1>
+    <p class="hero-sub">R Pilot is the intelligent workspace where researchers read, write, paraphrase, and cite — with every claim traceable to a verified source.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-hero" onclick="return openChat('How do I get started with R Pilot for free?')">
+        Start writing — it's free ✦
+      </a>
+      <a href="#paraphraser" class="btn-hero-outline">
+        Try Paraphraser →
+      </a>
+    </div>
+    <div class="hero-proof">
+      <div class="avatar-stack">
+        <div class="avatar">P</div>
+        <div class="avatar">R</div>
+        <div class="avatar">A</div>
+      </div>
+      &nbsp;Loved by <strong>50,000+</strong> Indian researchers &nbsp;·&nbsp; <strong>4.9★</strong> rating
+    </div>
+
+    <!-- MOCKUP -->
+    <div class="hero-mockup">
+      <div class="mockup-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <div class="mockup-title">Maximum Deadlift Capacity of Elite Sprinters — R Pilot</div>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-sidebar">
+          <div class="mockup-sidebar-title">Library</div>
+          <div class="sidebar-search">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Search 5,032 sources…
+          </div>
+          <div class="sidebar-tabs">
+            <span class="sidebar-tab-active">Sources</span>
+            <span class="sidebar-tab">Collections</span>
+          </div>
+          <div class="sidebar-paper">
+            <div class="paper-meta">
+              <span class="paper-badge" style="background:#fef3c7;color:#92400e">IF 15.00</span>
+              <span class="paper-badge" style="background:#e0faf6;color:#00695c">OPEN ACCESS</span>
+            </div>
+            <div class="paper-title">Maximal deadlift strength and sprint velocity correlations</div>
+            <div class="paper-authors">Schiemann, Warneke, Conan</div>
+            <div class="paper-journal">J. Strength &amp; Conditioning · 2024</div>
+            <div class="paper-actions"><span>❝ Cite</span><span>ℹ Details</span><span>📄 PDF</span></div>
+          </div>
+          <div class="sidebar-paper">
+            <div class="paper-meta">
+              <span class="paper-badge" style="background:#fef3c7;color:#92400e">IF 15.00</span>
+            </div>
+            <div class="paper-title">Post-activation performance enhancement in athletes</div>
+            <div class="paper-authors">Abade, Sánchez, Pareja-Blanco</div>
+            <div class="paper-journal">Sports Medicine · 2023</div>
+            <div class="paper-actions"><span>❝ Cite</span><span>ℹ Details</span></div>
+          </div>
+        </div>
+        <div class="mockup-main">
+          <div class="mockup-toolbar">
+            <span style="font-weight:700">B</span>
+            <span style="font-style:italic">I</span>
+            <span style="text-decoration:underline">U</span>
+            <div class="toolbar-sep"></div>
+            <span>⊕ Cite</span>
+            <div class="toolbar-sep"></div>
+            <span>Autocomplete <span style="display:inline-block;width:22px;height:12px;background:var(--violet);border-radius:6px;vertical-align:middle;margin-left:4px;position:relative"><span style="position:absolute;right:2px;top:2px;width:8px;height:8px;background:white;border-radius:50%"></span></span></span>
+          </div>
+          <h2>Abstract</h2>
+          <p class="mockup-text">This investigation quantifies elite sprinters' maximal deadlift capacity, showing that elite cohorts lift up to <span class="highlight-text">three times their body weight</span> and underscoring the role of lower-body strength in sprint performance <span class="cite-link">(Schiemann et al., 2024)</span>. This association holds across athletic populations, substantiating its contribution to explosive power <span class="cite-link">(Conan &amp; DeBeliso, 2020)</span>.</p>
+          <h2 style="font-size:16px;margin-top:8px">References</h2>
+          <div style="font-size:11px;line-height:1.7;color:var(--ink2);font-family:var(--font-text)">
+            Schiemann, S., et al. (2024). <em>Journal of Strength and Conditioning Research</em>, 38(4), 721–733.<br>
+            Seitz, L. B., et al. (2014). <em>Sports Medicine</em>, 44(12), 1693–1702.
+          </div>
+          <div style="font-size:10px;color:var(--ink5);margin-top:auto;text-align:right">2,051 words</div>
+        </div>
+        <div class="mockup-right">
+          <div class="chat-header">
+            <div class="chat-title">AI Chat ✦</div>
+          </div>
+          <div class="chat-msgs" style="flex:1;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+            <div class="chat-bubble-ai">What are the training implications for coaches?</div>
+            <div class="chat-bubble-user" style="font-size:10px">Training Implications</div>
+            <div class="chat-bubble-ai" style="font-size:10px">Based on your sources, coaches should prioritise maximal strength. Deadlift 1RM ≥ 2× body weight correlates strongly with sprint velocity <span style="color:var(--violet)">(Schiemann, 2024)</span>.</div>
+          </div>
+          <div class="chat-pills">
+            <span class="pill">📎 Add context</span>
+            <span class="pill">📄 Current doc ✕</span>
+          </div>
+          <div class="chat-input-area">
+            <div class="chat-input-box">
+              <span style="font-size:10.5px;color:var(--ink5)">Ask AI, use @ to mention PDFs…</span>
+              <div style="width:20px;height:20px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-label">Trusted by top institutions across India</div>
+    <div class="trust-logos">
+      <span class="trust-logo">IIT Delhi</span>
+      <span class="trust-logo">IIT Bombay</span>
+      <span class="trust-logo">AIIMS</span>
+      <span class="trust-logo">BHU</span>
+      <span class="trust-logo">BITS Pilani</span>
+      <span class="trust-logo">Jadavpur</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     QUILLBOT PARAPHRASER TOOL
+     =========================== -->
+<div class="quill-section" id="paraphraser">
+  <div class="quill-inner">
+    <div class="quill-header">
+      <div class="quill-badge">✦ Free Tool — No Login Needed</div>
+      <div class="quill-title">AI Paraphraser</div>
+      <p class="quill-sub">Instantly rephrase any text in 7 powerful modes. Academic, fluency, creative — all powered by AI, completely free.</p>
+    </div>
+
+    <div class="quill-tool">
+      <!-- Mode tabs -->
+      <div class="quill-modes">
+        <button class="qm-btn active" data-mode="Standard">✦ Standard</button>
+        <button class="qm-btn" data-mode="Fluency">📖 Fluency</button>
+        <button class="qm-btn" data-mode="Academic">🎓 Academic</button>
+        <button class="qm-btn" data-mode="Simple">💬 Simple</button>
+        <button class="qm-btn" data-mode="Creative">🎨 Creative</button>
+        <button class="qm-btn" data-mode="Formal">🏛 Formal</button>
+        <button class="qm-btn" data-mode="Expand">📝 Expand</button>
+      </div>
+
+      <!-- Panels -->
+      <div class="quill-panels">
+        <div class="quill-panel">
+          <div class="qp-label">Original Text</div>
+          <textarea class="qp-textarea" id="quillInput" placeholder="Paste your text here (up to 1,500 words). R Pilot will intelligently rephrase it while preserving your meaning…" oninput="updateCount()"></textarea>
+        </div>
+        <div class="quill-panel">
+          <div class="qp-label" id="quillOutputLabel">Paraphrased Text</div>
+          <div id="quillOutput" style="min-height:180px;font-family:var(--font-text);font-size:14px;line-height:1.75;color:var(--ink5)">
+            Your paraphrased text will appear here…
+          </div>
+        </div>
+      </div>
+
+      <!-- Bonus tools bar -->
+      <div class="qp-bonus-tools">
+        <span style="font-size:12px;color:var(--ink5);font-weight:600;margin-right:6px">Also try:</span>
+        <button class="qbt active-tool" onclick="openStandaloneTool('paraphraser')">Paraphraser</button>
+        <button class="qbt" onclick="openStandaloneTool('summarizer')">Summarizer</button>
+        <button class="qbt" onclick="openStandaloneTool('grammar')">Grammar Check</button>
+        <button class="qbt" onclick="openStandaloneTool('translator')">Translator</button>
+        <button class="qbt" onclick="openStandaloneTool('detector')">AI Detector</button><button class="qbt" onclick="openStandaloneTool('plagiarism')">Plagiarism Checker</button>
+        <button class="qbt" onclick="openStandaloneTool('humanizer')">AI Remover</button>
+        <button class="qbt" onclick="openStandaloneTool('citation')">Citation Generator</button>
+        <button class="qbt" onclick="openStandaloneTool('chat')">AI Chat</button>
+        <button class="qbt" onclick="openStandaloneTool('more')">More</button>
+      </div>
+
+      <!-- Actions bar -->
+      <div class="qp-actions">
+        <div class="qp-count"><span id="wordCount">0</span> / 1,500 words</div>
+        <div class="qp-btns">
+          <button class="btn-copy" id="copyBtn" onclick="copyOutput()" style="display:none">Copy ↗</button>
+          <button class="btn-paraphrase" id="paraphraseBtn" onclick="runParaphrase()">Paraphrase ✦</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section" id="howitworks">
+  <div class="section-label">How it works</div>
+  <div class="section-title">From blank page to cited paper<br>in three steps</div>
+  <div class="section-sub">No more struggling with blank pages. R Pilot guides you through every step of the research writing process.</div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Import your sources</div>
+      <p class="step-desc">Drag in PDFs, import from <strong>Zotero</strong> or <strong>Mendeley</strong>, or let R Pilot search <strong>200M+ papers</strong>. Your library is ready in seconds.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Write alongside AI</div>
+      <p class="step-desc">Smart AI autocomplete suggests sentences grounded in real papers. Suggestions are cited and can be traced to the exact source. Paraphrase, expand, or simplify in one click.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">Cite, review, export</div>
+      <p class="step-desc">One-click inline citations in <strong>2,600+ styles</strong> including APA, MLA, IEEE. Export to .docx, PDF, or LaTeX. Ready for any Indian or international journal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CORE FEATURES -->
+<div class="features-section" id="features">
+  <div class="features-inner">
+    <div class="section-label">Core Features</div>
+    <div class="section-title" style="max-width:600px">Built for serious research writing</div>
+    <div class="section-sub">Not a chatbot with citations bolted on. A purpose-built writing environment where AI, sources, and your argument work together.</div>
+
+    <!-- Feature 1 -->
+    <div class="feature-row" style="margin-top:60px">
+      <div class="feature-content">
+        <div class="section-label">Traceable Citations</div>
+        <div class="section-title" style="font-size:34px">Claims linked to the exact page &amp; paragraph</div>
+        <p style="font-size:15px;color:var(--ink4);line-height:1.75;font-family:var(--font-text)">R Pilot connects every AI-suggested sentence to the precise location in your source PDF — verify in one click. Choose from <strong>2,600+ citation styles</strong> including APA 7th, Chicago, Harvard, IEEE, Vancouver.</p>
+        <div class="checks">
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>APA, MLA, IEEE, Harvard, Vancouver, Chicago</div>
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>UGC &amp; Shodhganga formats for Indian submissions</div>
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>DOI verification &amp; anti-hallucination checks</div>
+        </div>
+        <a href="#" class="btn-primary" style="width:fit-content;margin-top:8px" onclick="return openChat('Tell me about citation styles supported in R Pilot')">Try it free →</a>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-citations">
+          <div class="fv-doc-title">Literature Review — CRISPR-Cas9 in Oncology</div>
+          <p class="fv-para">CRISPR-Cas9 has emerged as a revolutionary genome editing tool with significant therapeutic applications in oncology. Recent studies by <span class="highlight-text">Zhang et al. (2023)</span> demonstrated targeted deletion of oncogenes achieving <strong>94% efficiency</strong> <span class="cite-link">(Zhang et al., 2023)</span>. The system's programmability offers unprecedented precision compared to previous gene-editing technologies <span class="cite-link">(Ran et al., 2023)</span>.</p>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+            <div style="font-size:10px;font-weight:700;color:var(--ink2);margin-bottom:8px">References</div>
+            <div style="font-size:10px;line-height:1.75;color:var(--ink4);font-family:var(--font-text)">
+              <div style="padding-left:18px;text-indent:-18px">Zhang, X., et al. (2023). CRISPR-Cas9-mediated oncogene targeting. <em>Nature Medicine</em>, 29(4), 112–124.</div>
+              <div style="padding-left:18px;text-indent:-18px">Ran, F. A., et al. (2023). Genome engineering using CRISPR-Cas9. <em>Cell</em>, 154(6), 1380–1389.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="feature-row reverse">
+      <div class="feature-content">
+        <div class="section-label">Research Discovery</div>
+        <div class="section-title" style="font-size:34px">Search 200M+ papers without leaving your editor</div>
+        <p style="font-size:15px;color:var(--ink4);line-height:1.75;font-family:var(--font-text)">Semantic search across our full academic index surfaces relevant papers even when you don't know the exact keywords. Access PubMed, arXiv, Semantic Scholar, and CrossRef in one place.</p>
+        <div class="checks">
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>PubMed, arXiv, Semantic Scholar, CrossRef</div>
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>10M+ full-text Open Access papers</div>
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Import from Zotero &amp; Mendeley instantly</div>
+        </div>
+        <a href="#" class="btn-primary" style="width:fit-content;margin-top:8px" onclick="return openChat('How does paper search work in R Pilot?')">Search papers →</a>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-search">
+          <div class="fv-search-bar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" value="CRISPR cancer therapy efficacy" placeholder="Search 200M+ academic sources…" readonly>
+            <button class="fv-search-btn">Search</button>
+          </div>
+          <div class="fv-tags">
+            <span style="font-size:10px;color:var(--ink5);margin-right:4px">Across</span>
+            <span class="fv-tag">📚 My library</span>
+            <span class="fv-tag">Semantic Scholar</span>
+            <span class="fv-tag">PubMed</span>
+            <span class="fv-tag">arXiv</span>
+          </div>
+          <div class="fv-results">
+            <div class="fv-result">
+              <div class="fv-result-title">CRISPR-Cas9 applications in cancer therapy: a systematic review</div>
+              <div class="fv-result-meta">Zhang et al. · <span class="fv-result-journal">Nature Medicine</span> · 2024</div>
+            </div>
+            <div class="fv-result">
+              <div class="fv-result-title">Advances in CRISPR-based cancer immunotherapy</div>
+              <div class="fv-result-meta">Kumar et al. · <span class="fv-result-journal">Cell Reports</span> · 2023</div>
+            </div>
+            <div class="fv-result">
+              <div class="fv-result-title">Off-target effects of CRISPR in oncology applications</div>
+              <div class="fv-result-meta">Wang et al. · <span class="fv-result-journal">Nucleic Acids Research</span> · 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3 - Collab -->
+    <div class="feature-row">
+      <div class="feature-content">
+        <div class="section-label">Collaborate</div>
+        <div class="section-title" style="font-size:34px">Write together, refine faster</div>
+        <p style="font-size:15px;color:var(--ink4);line-height:1.75;font-family:var(--font-text)">Co-author papers in real time with your supervisor, lab partners, or co-authors. Leave comments, suggest edits, share documents. Say goodbye to emailing Word files.</p>
+        <div class="checks">
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Inline comments &amp; suggestions</div>
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Live real-time collaboration</div>
+          <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Version history &amp; track changes</div>
+        </div>
+        <a href="#" class="btn-primary" style="width:fit-content;margin-top:8px" onclick="return openChat('How does collaboration work in R Pilot?')">Start collaborating →</a>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-collab">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div class="collab-title" style="margin-bottom:0;font-size:16px">Systematic Review — PAPE &amp; Sprint Velocity</div>
+            <div style="display:flex">
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--violet);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid white">PK</div>
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--teal-dark);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid white;margin-left:-6px">Me</div>
+            </div>
+          </div>
+          <p class="collab-para">Post-activation performance enhancement has emerged as a preconditioning strategy for strength-dominant athletes <span class="cite-link">(Seitz et al., 2014)</span>. Evidence suggests maximal deadlift performance predicts sprint velocity across trained cohorts.</p>
+          <div class="collab-comments">
+            <div class="cc-item">
+              <div class="cc-avatar" style="background:var(--violet)">PK</div>
+              <div class="cc-body">
+                <div class="cc-name">Prof Kim <span style="color:var(--ink5);font-weight:400">12m ago</span></div>
+                <div class="cc-text">Strengthen this claim with Smith (2024)? The effect sizes are more consistent there.</div>
+              </div>
+            </div>
+            <div class="cc-item">
+              <div class="cc-avatar" style="background:var(--teal-dark)">Me</div>
+              <div class="cc-body">
+                <div class="cc-name">You <span style="color:var(--ink5);font-weight:400">5m ago</span></div>
+                <div class="cc-text">Added, plus cross-referenced with Table 3. ✓ Resolved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY R PILOT -->
+<div class="comparison-section">
+  <div class="section-label">Why R Pilot</div>
+  <div class="section-title">Not another AI chatbot</div>
+  <p class="section-sub" style="margin:0 auto;text-align:center;font-family:var(--font-text)">There are hundreds of AI tools. Here's what makes R Pilot different from ChatGPT.</p>
+  <div class="compare-grid">
+    <div class="compare-col active">
+      <div class="compare-header">
+        <div class="compare-logo">R Pilot ✦</div>
+      </div>
+      <div class="compare-items">
+        <div class="compare-item"><div class="ci-icon ci-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ci-text">Every claim tied to your documents with clear references</div></div>
+        <div class="compare-item"><div class="ci-icon ci-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ci-text">Builds arguments strictly from your selected sources</div></div>
+        <div class="compare-item"><div class="ci-icon ci-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ci-text">Free AI Paraphraser with 7 modes built in</div></div>
+        <div class="compare-item"><div class="ci-icon ci-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ci-text">Auto-generated citations in 2,600+ styles</div></div>
+        <div class="compare-item"><div class="ci-icon ci-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ci-text">India-specific: UGC formats, Shodhganga, CSIR NET</div></div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-header">
+        <div class="compare-logo" style="color:var(--ink5)">Generic AI (ChatGPT etc.)</div>
+      </div>
+      <div class="compare-items">
+        <div class="compare-item"><div class="ci-icon ci-x"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="ci-text">Trained on large datasets without direct source links</div></div>
+        <div class="compare-item"><div class="ci-icon ci-x"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="ci-text">Generates content from general knowledge across topics</div></div>
+        <div class="compare-item"><div class="ci-icon ci-x"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="ci-text">No built-in paraphraser or rewriting tools</div></div>
+        <div class="compare-item"><div class="ci-icon ci-x"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="ci-text">Citations require manual formatting and checking</div></div>
+        <div class="compare-item"><div class="ci-icon ci-x"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="ci-text">No India-specific academic formats or databases</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS FEATURE -->
+<div class="reviews-section">
+  <div class="reviews-inner">
+    <div>
+      <div class="section-label">New: AI Reviews</div>
+      <div class="section-title" style="font-size:38px">Catch weaknesses before reviewers do</div>
+      <p style="font-size:15px;color:var(--ink4);line-height:1.75;margin-bottom:20px;font-family:var(--font-text)">Reviews analyzes every claim in your paper, cross-references your sources, and flags issues across six categories. Submit with confidence, not anxiety.</p>
+      <p style="font-size:15px;color:var(--ink4);line-height:1.75;margin-bottom:24px;font-family:var(--font-text)">Unverified or speculative claims are the most common cause of peer review rejection. R Pilot catches them in seconds.</p>
+      <div class="checks">
+        <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Citation analysis</div>
+        <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Academic proofreading</div>
+        <div class="check-item"><div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Inline feedback on every claim</div>
+      </div>
+      <a href="#" class="btn-primary" style="width:fit-content;margin-top:24px" onclick="return openChat('Tell me about the AI Reviews feature in R Pilot')">Learn more about Reviews →</a>
+    </div>
+    <div>
+      <div class="reviews-card">
+        <div class="rc-title">Claim Confidence</div>
+        <div class="rc-badge">9 Suggestions <span></span></div>
+        <div class="rc-row"><div class="rc-dot" style="background:#22c55e"></div><div class="rc-row-text">Misrepresented</div><div class="check-icon"><svg viewBox="0 0 24 24" style="width:10px;height:10px"><polyline points="20 6 9 17 4 12" stroke="white" fill="none" stroke-width="2.5"/></svg></div></div>
+        <div class="rc-row"><div class="rc-dot" style="background:#ef4444"></div><div class="rc-row-text">Contradicted</div><div class="rc-count">3</div></div>
+        <div class="rc-row"><div class="rc-dot" style="background:#ef4444"></div><div class="rc-row-text">Unsupported</div><div class="rc-count">4</div></div>
+        <div class="rc-row"><div class="rc-dot" style="background:#facc15"></div><div class="rc-row-text">Weakly Supported</div><div class="rc-count">2</div></div>
+        <div style="height:1px;background:var(--border);margin:14px 0"></div>
+        <div class="rc-title">Proofread</div>
+        <div class="rc-badge">18 Suggestions</div>
+        <div class="rc-row"><div class="rc-dot" style="background:var(--violet)"></div><div class="rc-row-text" style="font-weight:700">Word Choice</div><div style="background:var(--violet-light);color:var(--violet);font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px">6 Pending</div></div>
+        <div class="rc-row"><div class="rc-dot" style="background:#facc15"></div><div class="rc-row-text" style="font-weight:700">Grammar</div><div style="background:#fffbeb;color:#92400e;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px">4 Pending</div></div>
+        <div class="rc-row"><div class="rc-dot" style="background:#ef4444"></div><div class="rc-row-text" style="font-weight:700">Clarity</div><div style="background:#fef2f2;color:#991b1b;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px">6 Pending</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testi-section">
+  <div class="testi-inner">
+    <div class="section-label">Loved by Researchers</div>
+    <div class="section-title">Trusted by researchers<br>across India</div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"R Pilot saved me 3 weeks on my PhD literature review. The citations were accurate and the writing quality is genuinely academic-grade."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--violet)">P</div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-role">PhD Scholar, IIT Delhi</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The paraphraser is incredible — 7 modes and it actually keeps the academic tone intact. No other free tool comes close to this quality!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--teal-dark)">R</div>
+          <div><div class="testi-name">Rahul Mishra</div><div class="testi-role">MSc Biotechnology, BHU</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I use it for my MBBS research projects. The PDF chat feature is unbelievably useful — I can actually understand complex papers now."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--coral)">A</div>
+          <div><div class="testi-name">Ananya Patel</div><div class="testi-role">MBBS Final Year, AIIMS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section" id="pricing">
+  <div class="section-label">Pricing</div>
+  <div class="section-title">Affordable for every<br>Indian researcher</div>
+  <p class="section-sub" style="font-family:var(--font-text)">Cheaper than a single photocopy session at your university library.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Free</div>
+      <div class="price-amount">₹0</div>
+      <div class="price-period">forever</div>
+      <div class="price-desc">Perfect to get started and explore R Pilot with free paraphraser access.</div>
+      <div class="price-feats">
+        <div class="price-feat"><span class="pf-check">✓</span>Limited AI writing (5,000 words)</div>
+        <div class="price-feat"><span class="pf-check">✓</span>Free Paraphraser (all 7 modes)</div>
+        <div class="price-feat"><span class="pf-check">✓</span>3 PDF uploads</div>
+        <div class="price-feat"><span class="pf-check">✓</span>Basic citations</div>
+        <div class="price-feat"><span class="pf-check">✓</span>Limited AI chat</div>
+      </div>
+      <button class="btn-plan" onclick="return openChat('I want to get started with the free plan of R Pilot')">Get Started Free</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="price-tier">Student</div>
+      <div class="price-amount">₹259</div>
+      <div class="price-period">/month · UPI accepted</div>
+      <div class="price-desc">Everything a student or PhD scholar needs to write and publish.</div>
+      <div class="price-feats">
+        <div class="price-feat"><span class="pf-check">✓</span>Unlimited AI writing</div>
+        <div class="price-feat"><span class="pf-check">✓</span>Unlimited Paraphraser</div>
+        <div class="price-feat"><span class="pf-check">✓</span>100 PDF uploads</div>
+        <div class="price-feat"><span class="pf-check">✓</span>AI literature review</div>
+        <div class="price-feat"><span class="pf-check">✓</span>All citation styles</div>
+        <div class="price-feat"><span class="pf-check">✓</span>Export DOCX + PDF</div>
+      </div>
+      <button class="btn-plan" onclick="return openChat('I want to subscribe to the ₹259 Student plan. How do I pay via UPI?')">Start ₹259 Plan</button>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Researcher</div>
+      <div class="price-amount">₹599</div>
+      <div class="price-period">/month</div>
+      <div class="price-desc">For professors, professionals and research labs.</div>
+      <div class="price-feats">
+        <div class="price-feat"><span class="pf-check">✓</span>Everything in Student</div>
+        <div class="price-feat"><span class="pf-check">✓</span>Unlimited storage</div>
+        <div class="price-feat"><span class="pf-check">✓</span>Team collaboration</div>
+        <div class="price-feat"><span class="pf-check">✓</span>Journal templates</div>
+        <div class="price-feat"><span class="pf-check">✓</span>AI peer review simulator</div>
+      </div>
+      <button class="btn-plan" onclick="return openChat('Tell me about the ₹599 Researcher plan features')">Start ₹599 Plan</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHANGELOG -->
+<div class="changelog-section">
+  <div class="section-label">What's New</div>
+  <div class="section-title">New features &amp; improvements</div>
+  <p class="section-sub" style="font-family:var(--font-text)">We release improvements constantly. Here's the most recent.</p>
+  <div class="changelog-list">
+    <a href="#" class="changelog-item" onclick="return openChat('Tell me about the free Paraphraser in R Pilot')">
+      <div class="cl-date">May 10, 2025</div>
+      <div class="cl-body"><div class="cl-title">Free AI Paraphraser — 7 Modes</div><div class="cl-desc">Rephrase any academic text in Standard, Fluency, Academic, Simple, Creative, Formal, or Expand mode. Free for all users — no login required.</div></div>
+    </a>
+    <a href="#" class="changelog-item" onclick="return openChat('Tell me about the AI Peer Review feature in R Pilot')">
+      <div class="cl-date">May 6, 2025</div>
+      <div class="cl-body"><div class="cl-title">AI Peer Review Simulator</div><div class="cl-desc">Simulate a peer review and get pointed, inline feedback to help refine your paper before submission.</div></div>
+    </a>
+    <a href="#" class="changelog-item" onclick="return openChat('What is the Tone of Voice Review feature?')">
+      <div class="cl-date">Apr 22, 2025</div>
+      <div class="cl-body"><div class="cl-title">Tone of Voice Review</div><div class="cl-desc">Keeping a consistent academic voice across a 10,000-word thesis is challenging. Now R Pilot reviews your writing against preset or custom tones.</div></div>
+    </a>
+    <a href="#" class="changelog-item" onclick="return openChat('Tell me about Smart LaTeX Equation support in R Pilot')">
+      <div class="cl-date">Apr 8, 2025</div>
+      <div class="cl-body"><div class="cl-title">Smart LaTeX Equations</div><div class="cl-desc">Describe your equation or upload an image from an existing PDF — R Pilot converts it to LaTeX instantly.</div></div>
+    </a>
+    <a href="#" class="changelog-item" onclick="return openChat('What UGC and Indian academic formats does R Pilot support?')">
+      <div class="cl-date">Feb 20, 2025</div>
+      <div class="cl-body"><div class="cl-title">India-Specific Formats</div><div class="cl-desc">UGC thesis formatting, Shodhganga submission templates, CSIR NET preparation tools, and Indian journal format presets.</div></div>
+    </a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div class="section-label">FAQ</div>
+    <div class="section-title">Frequently asked questions</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is the AI Paraphraser really free? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes! The AI Paraphraser is completely free with no login required. You get access to all 7 paraphrasing modes (Standard, Fluency, Academic, Simple, Creative, Formal, Expand) on the Free plan. Unlimited paraphrasing is available on Student and Researcher plans.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Does R Pilot plagiarize? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>R Pilot strives to generate content that is 100% plagiarism-free. When R Pilot generates a sentence that derives from a source, a citation is automatically added. All AI suggestions are grounded in your uploaded documents and verified academic databases.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Does R Pilot work with Indian university formats? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes! R Pilot has built-in support for UGC thesis formats, Shodhganga submission guidelines, CSIR NET paper formats, and templates for major Indian journals. We're specifically built for Indian academic researchers.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I pay via UPI or Indian payment methods? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Absolutely. R Pilot accepts all major Indian payment methods including UPI (PhonePe, GPay, Paytm), net banking, credit/debit cards, and EMI options. We're priced in rupees for Indian researchers.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How accurate are the citations? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Citations in R Pilot are grounded in verified academic databases — PubMed, Semantic Scholar, arXiv, and CrossRef. DOI verification is built-in, and every citation can be traced back to the original source.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Which AI models does R Pilot use? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>We use the latest frontier AI models, selecting different models for different tasks based on performance. We constantly test and evaluate new models to ensure the highest quality academic writing assistance.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-label">Get Started</div>
+  <div class="cta-title">Make progress on your<br>greatest work, today</div>
+  <p class="cta-sub">Write your first paper with R Pilot today and never look back.</p>
+  <div class="cta-checks">
+    <div class="cta-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Start for free</div>
+    <div class="cta-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>No credit card required</div>
+    <div class="cta-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free Paraphraser included</div>
+  </div>
+  <a href="#" class="btn-hero" onclick="return openChat('I want to start writing for free on R Pilot. How do I begin?')">
+    Start writing — it's free ✦
+  </a>
+  <div class="cta-stats">
+    <div><div class="cta-stat-num">50,000+</div><div class="cta-stat-label">Researchers in India</div></div>
+    <div><div class="cta-stat-num">200+</div><div class="cta-stat-label">Colleges &amp; Universities</div></div>
+    <div><div class="cta-stat-num">10L+</div><div class="cta-stat-label">Papers Written</div></div>
+    <div><div class="cta-stat-num">4.9★</div><div class="cta-stat-label">Average Rating</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo-name">R Pilot</span>
+      <p class="footer-tagline">India's intelligent research assistant for students, scholars &amp; professors.</p>
+      <a href="#" class="btn-primary" onclick="return openChat('I want to start writing for free on R Pilot')">Start writing</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Use Cases</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">For PhD Scholars</a>
+        <a href="#" class="footer-link">For Professors</a>
+        <a href="#" class="footer-link">For Research Labs</a>
+        <a href="#" class="footer-link">Literature Review Generator</a>
+        <a href="#" class="footer-link">UGC Thesis Formatter</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Free Tools</div>
+      <div class="footer-links">
+        <a href="#paraphraser" class="footer-link">AI Paraphraser</a>
+        <a href="#" class="footer-link">AI Summarizer</a>
+        <a href="#" class="footer-link">Grammar Checker</a>
+        <a href="#paraphraser" class="footer-link">AI Remover</a>
+        <a href="#paraphraser" class="footer-link">Citation Generator</a>
+        <a href="#" class="footer-link">Abstract Generator</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">About</a>
+        <a href="#" class="footer-link">Blog</a>
+        <a href="#" class="footer-link">Changelog</a>
+        <a href="#" class="footer-link">Careers</a>
+        <a href="#" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Terms of Service</a>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">Copyright © 2025 R Pilot · Made in India 🇮🇳 · For Indian Researchers</div>
+    <div class="footer-social">
+      <a href="#" class="social-link">Twitter</a>
+      <a href="#" class="social-link">LinkedIn</a>
+      <a href="#" class="social-link">YouTube</a>
+      <a href="#" class="social-link">Discord</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ CHAT SYSTEM ============
+const SYSTEM_PROMPT = `You are R Pilot, a helpful AI research assistant built specifically for Indian students, PhD scholars, and researchers. You help with:
+- Writing research papers, abstracts, introductions, literature reviews, conclusions
+- Generating citations in APA, MLA, IEEE, Harvard, Vancouver, Chicago, UGC formats
+- Chatting with PDF research papers to extract insights
+- AI Paraphrasing in 7 modes: Standard, Fluency, Academic, Simple, Creative, Formal, Expand
+- AI Remover to make AI-sounding text feel natural and human while preserving meaning
+- Citation generator for APA, MLA, Chicago, IEEE, Harvard, Vancouver, and UGC formats
+- UGC thesis formatting and Shodhganga submission guidelines
+- CSIR NET preparation and Indian journal templates
+- AI peer review simulation and academic proofreading
+Keep answers concise but helpful. You are enthusiastic, knowledgeable, and supportive of Indian academic researchers.
+Plans: Free (₹0, includes free paraphraser), Student (₹259/month, UPI accepted), Researcher (₹599/month).
+Always respond in English unless the user writes in another language. Be warm and encouraging.`;
+
+let history = [];
+
+function openChat(msg) {
+  document.getElementById('chatOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (history.length === 0) {
+    addAIMsg("Namaste! 🙏 I'm R Pilot — your research companion. I help with writing, citations, paraphrasing, literature reviews, PDF chat, and more. <strong>What are you working on today?</strong>");
+  }
+  if (msg) setTimeout(() => sendPrompt(msg), 300);
+  return false;
+}
+
+function closeChat() {
+  document.getElementById('chatOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeChatOverlay(e) {
+  if (e.target === document.getElementById('chatOverlay')) closeChat();
+}
+
+function addAIMsg(html) {
+  const msgs = document.getElementById('chatMsgs');
+  const d = document.createElement('div');
+  d.className = 'cmo-msg-ai';
+  d.innerHTML = html;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('chatMsgs');
+  const d = document.createElement('div');
+  d.className = 'cmo-msg-user';
+  d.textContent = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chatMsgs');
+  const d = document.createElement('div');
+  d.className = 'typing-dots';
+  d.id = 'typing';
+  d.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('typing');
+  if (el) el.remove();
+}
+
+async function sendPrompt(message) {
+  if (!message.trim()) return;
+  document.getElementById('chatSugs').style.display = 'none';
+  addUserMsg(message);
+  history.push({role: 'user', content: message});
+  document.getElementById('sendBtn').disabled = true;
+  showTyping();
+  await new Promise(resolve => setTimeout(resolve, 450));
+  hideTyping();
+  const reply = createLocalChatReply(message);
+  addAIMsg(reply.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>'));
+  history.push({role: 'assistant', content: reply});
+  document.getElementById('sendBtn').disabled = false;
+  document.getElementById('chatInput').focus();
+}
+
+function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  sendPrompt(msg);
+}
+
+function sendSug(text) {
+  document.getElementById('chatSugs').style.display = 'none';
+  sendPrompt(text);
+}
+
+// ============ QUILLBOT PARAPHRASER ============
+let currentMode = 'Standard';
+let currentTool = 'paraphrase';
+let activeStandaloneTool = 'create';
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, ch => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#039;'
+  }[ch]));
+}
+
+function sentenceCase(text) {
+  return text.replace(/(^|[.!?]\s+)([a-z])/g, (m, start, letter) => start + letter.toUpperCase());
+}
+
+function makeLocalResult(tool, input) {
+  const clean = input.trim();
+  const words = clean.split(/\s+/).filter(Boolean);
+  const sentences = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+  const short = sentences.slice(0, 3).join(' ').trim();
+  const lowerTool = tool === 'aiRemover' ? 'humanizer' : tool;
+
+  if (lowerTool === 'grammar') return sentenceCase(clean).replace(/\s+/g, ' ').replace(/\bi\b/g, 'I');
+  if (lowerTool === 'summarize' || lowerTool === 'summarizer') return `Summary:\n${short || clean}\n\nKey points:\n- ${sentences.slice(0, 3).map(s => s.trim()).filter(Boolean).join('\n- ')}`;
+  if (lowerTool === 'humanizer') return clean.replace(/\butilize\b/gi, 'use').replace(/\bfurthermore\b/gi, 'also').replace(/\bin conclusion\b/gi, 'overall').replace(/\s+/g, ' ');
+  if (lowerTool === 'detector') return `AI detection report:\n- Estimated AI-like tone: ${words.length > 80 ? 'Medium' : 'Low'}\n- Repetitive structure: ${/(furthermore|moreover|in conclusion|it is important)/i.test(clean) ? 'Found' : 'Not obvious'}\n- Suggestion: add specific examples, personal observations, and varied sentence lengths.`;
+  if (lowerTool === 'plagiarism') return `Originality report:\n- Exact web matching needs a backend/search service.\n- Local check: ${words.length} words reviewed.\n- Recommendation: cite any statistics, copied definitions, or source-specific claims.`;
+  if (lowerTool === 'citation') return `Citation drafts:\nAPA 7: ${clean}. [complete missing author/year/publisher details]\nMLA 9: ${clean}. [add container, publisher, date]\nIEEE: [1] ${clean}.\nHarvard: ${clean}. [add year and source]\n\nIn-text example: (Author, Year)`;
+  if (lowerTool === 'translator') return `Translation workspace ready.\n\nText to translate:\n${clean}\n\nAdd the target language, for example: "Translate to Hindi".`;
+  if (lowerTool === 'chat') return createLocalChatReply(clean);
+  if (lowerTool === 'presentation') return `Presentation outline:\n1. Title and problem\n2. Audience pain point\n3. Solution\n4. Benefits\n5. Evidence or examples\n6. Call to action\n\nDraft topic: ${clean}`;
+  if (lowerTool === 'resume') return `Resume starter:\nObjective: Motivated candidate seeking an opportunity related to ${clean}.\n\nSuggested sections:\n- Education\n- Skills\n- Projects\n- Experience\n- Achievements`;
+  if (lowerTool === 'social') return `Social post draft:\n${clean}\n\nHook: A smarter way to stand out.\nCTA: Tell us what you think.\nHashtags: #RPilot #AIWriting #CreateBetter`;
+  if (lowerTool === 'more') return standaloneTools.more.sample;
+  return `Draft output:\n${clean}\n\nR Pilot can refine this into a document, summary, citation, post, presentation, or study note.`;
+}
+
+function createLocalChatReply(message) {
+  const text = message.toLowerCase();
+  if (text.includes('citation')) return 'R Pilot supports APA, MLA, Chicago, IEEE, Harvard, Vancouver, and UGC-style citation workflows. Open Citation Generator for a separate citation workspace.';
+  if (text.includes('literature')) return 'For literature reviews, start by listing your topic, 5-10 papers, and the research gap. R Pilot can help summarize themes, compare findings, and draft a structured review.';
+  if (text.includes('plan') || text.includes('₹259')) return 'The Student plan is designed for regular academic writing, citations, PDF work, and paraphrasing. You can keep the free tools visible while using the page.';
+  if (text.includes('chatgpt')) return 'R Pilot is positioned around research workflows: citations, source-backed writing, paraphrasing, PDF work, and academic formatting in one place.';
+  return `I can help with that. Try giving me your topic, audience, word count, and preferred format. You can also open a separate tool from the top navigation for a focused workspace.`;
+}
+
+const standaloneTools = {
+  create: {
+    title:'Create',
+    desc:'Turn a rough idea into a polished document, post, outline, plan, or presentation brief.',
+    input:'Describe what you want to create...',
+    output:'Created draft',
+    button:'Create',
+    sample:'Create a study plan, pitch deck, email, article, design brief, or research outline.'
+  },
+  paraphraser: {
+    title:'Paraphraser',
+    desc:'Rewrite text instantly while preserving meaning and improving clarity.',
+    input:'Paste text to paraphrase...',
+    output:'Paraphrased text',
+    button:'Paraphrase',
+    sample:'Paste a paragraph and R Pilot will rewrite it in a clearer style.'
+  },
+  grammar: {
+    title:'Grammar Checker',
+    desc:'Fix grammar, spelling, punctuation, and awkward phrasing.',
+    input:'Paste text to correct...',
+    output:'Corrected text',
+    button:'Check grammar',
+    sample:'Paste writing that needs proofreading.'
+  },
+  detector: {
+    title:'AI Detector',
+    desc:'Review text for AI-like patterns and get a practical originality signal.',
+    input:'Paste text to analyze...',
+    output:'AI detection report',
+    button:'Analyze text',
+    sample:'Paste any paragraph to check whether it sounds AI-generated.'
+  },
+  plagiarism: {
+    title:'Plagiarism Checker',
+    desc:'Scan text for originality risks and passages that need citation or rewriting.',
+    input:'Paste text to check...',
+    output:'Originality report',
+    button:'Check originality',
+    sample:'Paste your assignment, article, or manuscript excerpt.'
+  },
+  humanizer: {
+    title:'AI Humanizer',
+    desc:'Remove AI-sounding phrasing and make text feel more natural, specific, and human.',
+    input:'Paste AI-sounding text...',
+    output:'Humanized text',
+    button:'Humanize',
+    sample:'Paste a robotic paragraph and R Pilot will make it sound natural.'
+  },
+  summarizer: {
+    title:'Summarizer',
+    desc:'Condense long text into clear, useful summaries.',
+    input:'Paste text to summarize...',
+    output:'Summary',
+    button:'Summarize',
+    sample:'Paste notes, an article, or a paper excerpt.'
+  },
+  translator: {
+    title:'Translator',
+    desc:'Translate text while preserving tone and meaning.',
+    input:'Paste text and target language...',
+    output:'Translation',
+    button:'Translate',
+    sample:'Example: Translate this abstract into Hindi.'
+  },
+  citation: {
+    title:'Citation Generator',
+    desc:'Create APA, MLA, Chicago, IEEE, Harvard, Vancouver, and UGC style citations.',
+    input:'Paste source details, DOI, URL, or title...',
+    output:'Formatted citations',
+    button:'Generate citations',
+    sample:'Paste author, year, title, journal, DOI, or URL.'
+  },
+  chat: {
+    title:'AI Chat',
+    desc:'Brainstorm, research, write, and get answers in conversation.',
+    input:'Ask R Pilot anything...',
+    output:'Chat response',
+    button:'Ask AI',
+    sample:'Ask for ideas, outlines, examples, or explanations.'
+  },
+  presentation: {
+    title:'Presentation Creator',
+    desc:'Build slide outlines, pitch decks, and presentation scripts quickly.',
+    input:'Describe your presentation...',
+    output:'Presentation outline',
+    button:'Create slides',
+    sample:'Create a pitch deck for a SaaS marketing platform.'
+  },
+  resume: {
+    title:'Resume Creator',
+    desc:'Create clean resumes, summaries, and bullet points for internships or jobs.',
+    input:'Add your role, education, skills, and experience...',
+    output:'Resume draft',
+    button:'Create resume',
+    sample:'Business internship resume for a third-year student with marketing coursework.'
+  },
+  social: {
+    title:'Social Media Post Writer',
+    desc:'Write captions, launch posts, ads, hooks, and campaign copy.',
+    input:'Describe your post...',
+    output:'Social post',
+    button:'Write post',
+    sample:'Instagram post announcing a premium skincare product.'
+  },
+  image: {title:'Image Generator',desc:'Generate image prompts and visual concepts from text.',input:'Describe the image...',output:'Image prompt',button:'Generate prompt',sample:'Describe the scene, style, mood, and format.'},
+  background: {title:'Background Remover',desc:'Prepare instructions for removing or replacing image backgrounds.',input:'Describe the image or upload workflow...',output:'Background plan',button:'Prepare edit',sample:'Describe what should stay and what should be removed.'},
+  imageEditor: {title:'AI Image Editor',desc:'Create precise edit instructions for image enhancement.',input:'Describe the image edit...',output:'Edit instructions',button:'Create edit',sample:'Tell R Pilot what to enhance, remove, or change.'},
+  imageConverter: {title:'Image Converter',desc:'Plan image format conversions and optimization settings.',input:'Describe conversion needs...',output:'Conversion plan',button:'Convert plan',sample:'Example: Convert PNG assets to web-friendly JPG/WebP.'},
+  imageDetector: {title:'AI Image Detector',desc:'Review image details for signs of AI generation.',input:'Describe image features...',output:'Image authenticity report',button:'Analyze image',sample:'Describe visible artifacts, hands, text, lighting, and background.'},
+  chatpdf: {title:'ChatPDF',desc:'Ask questions about PDF content and extract useful answers.',input:'Paste PDF text or questions...',output:'PDF answer',button:'Ask PDF',sample:'Paste an abstract or section and ask a question.'},
+  pdfEditor: {title:'PDF Editor',desc:'Plan edits, annotations, formatting, and PDF cleanup tasks.',input:'Describe PDF edits...',output:'PDF edit plan',button:'Plan edits',sample:'List pages, changes, and formatting needs.'},
+  mergePdf: {title:'Merge PDFs',desc:'Plan file order and merged PDF structure.',input:'List PDF files and order...',output:'Merge plan',button:'Create plan',sample:'Example: cover page, chapter 1, chapter 2, references.'},
+  pdfConverter: {title:'PDF Converter',desc:'Plan PDF conversion into Word, images, text, or other formats.',input:'Describe conversion...',output:'Conversion steps',button:'Convert plan',sample:'Example: PDF to Word while keeping headings and tables.'},
+  document: {title:'Document Creator',desc:'Create polished documents, reports, letters, and outlines.',input:'Describe the document...',output:'Document draft',button:'Create document',sample:'Describe the audience, goal, tone, and length.'},
+  chrome: {title:'R Pilot for Chrome',desc:'Use R Pilot writing tools across the web.',input:'What do you want the extension to help with?',output:'Extension setup guide',button:'Show setup',sample:'Improve emails, forms, posts, and documents in Chrome.'},
+  ios: {title:'R Pilot for iOS',desc:'Use R Pilot tools on iPhone and iPad.',input:'What mobile workflow do you need?',output:'iOS workflow',button:'Show workflow',sample:'Draft captions, notes, emails, or study summaries.'},
+  android: {title:'R Pilot for Android',desc:'Create and edit on Android devices.',input:'What Android workflow do you need?',output:'Android workflow',button:'Show workflow',sample:'Write, summarize, and humanize text on the go.'},
+  word: {title:'R Pilot for Word',desc:'Bring R Pilot suggestions into Word documents.',input:'What Word document are you improving?',output:'Word workflow',button:'Show workflow',sample:'Proofread, cite, summarize, or rewrite a document.'}
+  ,
+  more: {
+    title:'More R Pilot Tools',
+    desc:'Open separate workspaces for writing, originality, images, PDFs, converters, apps, and extensions.',
+    input:'Tell R Pilot which tool you want, or describe your task...',
+    output:'Available tools',
+    button:'Suggest a tool',
+    sample:'Writing: Paraphraser, Grammar Checker, Humanizer, Summarizer, Translator, Cover Letter Generator, Social Media Post Writer.\n\nOriginality: AI Detector, AI Image Detector, Plagiarism Checker, Citation Generator.\n\nCreation: AI Chat, Image Generator, Presentation Creator, Resume Creator.\n\nImages and PDFs: Background Remover, AI Image Editor, Image Converter, ChatPDF, PDF Editor, Merge PDFs, PDF Converter.\n\nApps: Chrome, Word, iOS, Android.'
+  }
+};
+
+function openStandaloneTool(tool) {
+  const config = standaloneTools[tool] || standaloneTools.create;
+  activeStandaloneTool = tool in standaloneTools ? tool : 'create';
+  document.getElementById('standaloneTitle').textContent = config.title;
+  document.getElementById('standaloneDesc').textContent = config.desc;
+  document.getElementById('standaloneInputLabel').textContent = config.input.replace('...', '');
+  document.getElementById('standaloneOutputLabel').textContent = config.output;
+  document.getElementById('standaloneInput').placeholder = config.input;
+  document.getElementById('standaloneOutput').textContent = config.sample;
+  document.querySelector('.standalone-actions .btn-primary').textContent = config.button;
+  const workspace = document.getElementById('toolWorkspace');
+  workspace.classList.add('open');
+  workspace.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function closeStandaloneTool() {
+  document.getElementById('toolWorkspace').classList.remove('open');
+}
+
+function runStandaloneTool() {
+  const config = standaloneTools[activeStandaloneTool] || standaloneTools.create;
+  const input = document.getElementById('standaloneInput').value.trim();
+  const output = document.getElementById('standaloneOutput');
+  if (!input) {
+    output.innerHTML = `<span style="color:var(--coral)">Please add input for ${config.title} first.</span>`;
+    return;
+  }
+  const result = makeLocalResult(activeStandaloneTool, input);
+  output.innerHTML = `<strong>${config.output}</strong><br><br>${escapeHtml(result).replace(/\n/g, '<br>')}`;
+}
+
+// Mode buttons
+document.querySelectorAll('.qm-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.qm-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMode = btn.dataset.mode;
+  });
+});
+
+function updateCount() {
+  const text = document.getElementById('quillInput').value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  document.getElementById('wordCount').textContent = words;
+}
+
+function switchTool(tool, btnEl) {
+  currentTool = tool;
+  document.querySelectorAll('.qbt').forEach(b => b.classList.remove('active-tool'));
+  if (btnEl) btnEl.classList.add('active-tool');
+
+  const btn = document.getElementById('paraphraseBtn');
+  const labels = {
+    paraphrase:'Paraphrase ✦',
+    summarize:'Summarize ✦',
+    grammar:'Check Grammar ✦',
+    tone:'Change Tone ✦',
+    simplify:'Simplify ✦',
+    aiRemover:'Remove AI Tone ✦',
+    citation:'Generate Citation ✦'
+  };
+  const outputLabels = {
+    paraphrase:'Paraphrased Text',
+    summarize:'Summary',
+    grammar:'Corrected Text',
+    tone:'Tone-Adjusted Text',
+    simplify:'Simplified Text',
+    aiRemover:'Humanized Text',
+    citation:'Generated Citation'
+  };
+  btn.textContent = labels[tool] || 'Process ✦';
+  document.getElementById('quillOutputLabel').textContent = outputLabels[tool] || 'Result';
+  document.getElementById('quillOutput').innerHTML = '<span style="color:var(--ink5)">Your result will appear here...</span>';
+  document.getElementById('copyBtn').style.display = 'none';
+}
+
+async function runParaphrase() {
+  const input = document.getElementById('quillInput').value.trim();
+  if (!input) {
+    document.getElementById('quillOutput').innerHTML = '<span style="color:var(--coral)">Please paste some text first!</span>';
+    return;
+  }
+  if (input.split(/\s+/).length > 1500) {
+    document.getElementById('quillOutput').innerHTML = '<span style="color:var(--coral)">Text exceeds 1,500 words. Please shorten it.</span>';
+    return;
+  }
+
+  const btn = document.getElementById('paraphraseBtn');
+  btn.disabled = true;
+  document.getElementById('copyBtn').style.display = 'none';
+  const loadingLabels = {
+    paraphrase:'AI is rewriting...',
+    summarize:'AI is summarizing...',
+    grammar:'AI is checking grammar...',
+    tone:'AI is changing tone...',
+    simplify:'AI is simplifying...',
+    aiRemover:'AI is making it sound natural...',
+    citation:'AI is building citations...'
+  };
+  document.getElementById('quillOutput').innerHTML = `<div class="quill-loading"><div class="quill-dot"></div><div class="quill-dot"></div><div class="quill-dot"></div><span style="margin-left:6px">${loadingLabels[currentTool] || 'AI is working...'}</span></div>`;
+  await new Promise(resolve => setTimeout(resolve, 450));
+  const output = makeLocalResult(currentTool, input);
+  document.getElementById('quillOutput').innerHTML = `<div class="quill-output-text">${escapeHtml(output).replace(/\n/g,'<br>')}</div>`;
+  document.getElementById('copyBtn').style.display = 'inline-block';
+  document.getElementById('copyBtn').dataset.text = output;
+  btn.disabled = false;
+}
+
+function copyOutput() {
+  const text = document.getElementById('copyBtn').dataset.text;
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied! ✓';
+    setTimeout(() => btn.textContent = 'Copy ↗', 2000);
+  });
+}
+
+// ============ FAQ ============
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ============ SCROLL ANIMATIONS ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.step-card, .testi-card, .price-card, .changelog-item, .compare-col, .feature-row, .quill-tool').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(28px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
